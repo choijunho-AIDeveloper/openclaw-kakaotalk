@@ -1,5 +1,7 @@
-import type { OpenClawPluginApi } from "openclaw/plugin-sdk";
-import { emptyPluginConfigSchema } from "openclaw/plugin-sdk";
+import {
+  emptyPluginConfigSchema,
+  type OpenClawPluginApi,
+} from "openclaw/plugin-sdk";
 import { kakaoPlugin } from "./channel.js";
 import { setKakaoRuntime } from "./runtime.js";
 
@@ -15,3 +17,5 @@ const plugin = {
 };
 
 export default plugin;
+export { kakaoPlugin } from "./channel.js";
+export { setKakaoRuntime } from "./runtime.js";

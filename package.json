@@ -1,20 +1,21 @@
 {
   "name": "@openclaw/kakao",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenClaw 카카오톡 채널 플러그인",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "typescript": "^5.3.0"
   },
   "peerDependencies": {
-    "openclaw": "*"
+    "openclaw": ">=2026.5.12"
   },
   "openclaw": {
     "extensions": [
@@ -24,16 +25,25 @@
       "id": "kakao",
       "label": "카카오톡",
       "selectionLabel": "카카오톡 채널 (챗봇)",
+      "detailLabel": "카카오톡 채널 봇",
       "docsPath": "/channels/kakao",
       "docsLabel": "kakao",
-      "blurb": "카카오톡 채널 챗봇을 통한 메시징",
+      "blurb": "카카오톡 채널 챗봇 webhook을 통한 AI 메시징",
+      "systemImage": "message.fill",
       "order": 80,
       "quickstartAllowFrom": true
     },
     "install": {
       "npmSpec": "@openclaw/kakao",
       "localPath": "extensions/kakao",
-      "defaultChoice": "local"
+      "defaultChoice": "local",
+      "minHostVersion": ">=2026.5.12"
+    },
+    "compat": {
+      "pluginApi": ">=2026.5.12"
+    },
+    "build": {
+      "openclawVersion": "2026.5.12"
     }
   },
   "keywords": [
@@ -44,6 +54,6 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "zod": "^4.3.6"
+    "zod": "^4.4.3"
   }
 }

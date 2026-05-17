@@ -121,7 +121,9 @@ export interface KakaoCallbackResponse {
   timestamp: number;
 }
 
-// OpenClaw 설정 타입
+export type KakaoDmPolicy = "open" | "pairing" | "allowlist";
+export type KakaoGroupPolicy = "open" | "restrict-senders";
+
 export interface KakaoConfig {
   enabled?: boolean;
   name?: string;
@@ -130,8 +132,10 @@ export interface KakaoConfig {
   botId?: string;
   useCallback?: boolean;
   callbackTimeoutMs?: number;
-  dmPolicy?: "open" | "pairing" | "allowlist";
-  allowFrom?: string[];
+  dmPolicy?: KakaoDmPolicy;
+  allowFrom?: Array<string | number>;
+  groupPolicy?: KakaoGroupPolicy;
+  groupAllowFrom?: Array<string | number>;
   accounts?: Record<string, KakaoAccountConfig>;
 }
 
@@ -143,8 +147,10 @@ export interface KakaoAccountConfig {
   botId?: string;
   useCallback?: boolean;
   callbackTimeoutMs?: number;
-  dmPolicy?: "open" | "pairing" | "allowlist";
-  allowFrom?: string[];
+  dmPolicy?: KakaoDmPolicy;
+  allowFrom?: Array<string | number>;
+  groupPolicy?: KakaoGroupPolicy;
+  groupAllowFrom?: Array<string | number>;
 }
 
 export interface ResolvedKakaoAccount {

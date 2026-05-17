@@ -1,6 +1,62 @@
 {
   "id": "kakao",
+  "activation": {
+    "onStartup": false
+  },
   "channels": ["kakao"],
+  "channelConfigs": {
+    "kakao": {
+      "label": "카카오톡",
+      "description": "카카오톡 채널 챗봇 webhook + 콜백 모드",
+      "schema": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "name": { "type": "string" },
+          "webhookPath": { "type": "string", "default": "/kakao/skill" },
+          "botId": { "type": "string" },
+          "useCallback": { "type": "boolean", "default": true },
+          "callbackTimeoutMs": { "type": "number", "default": 50000 },
+          "dmPolicy": { "type": "string", "enum": ["open", "pairing", "allowlist"], "default": "pairing" },
+          "allowFrom": {
+            "type": "array",
+            "items": { "type": ["string", "number"] }
+          },
+          "groupPolicy": { "type": "string", "enum": ["open", "restrict-senders"] },
+          "groupAllowFrom": {
+            "type": "array",
+            "items": { "type": ["string", "number"] }
+          },
+          "accounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "name": { "type": "string" },
+                "webhookPath": { "type": "string" },
+                "botId": { "type": "string" },
+                "useCallback": { "type": "boolean" },
+                "callbackTimeoutMs": { "type": "number" },
+                "dmPolicy": { "type": "string", "enum": ["open", "pairing", "allowlist"] },
+                "allowFrom": {
+                  "type": "array",
+                  "items": { "type": ["string", "number"] }
+                },
+                "groupPolicy": { "type": "string", "enum": ["open", "restrict-senders"] },
+                "groupAllowFrom": {
+                  "type": "array",
+                  "items": { "type": ["string", "number"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
